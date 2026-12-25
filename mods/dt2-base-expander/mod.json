@@ -1,0 +1,77 @@
+{
+ "id": "dt2-base-expander",
+ "version": "0.2.0",
+ "title": "BASE-XPAND",
+ "category": "Framework",
+ "author": "lucent",
+ "license": "GPL-2.0-or-later",
+ "description": "Shared per-pattern block registry, loader staging and project directory for Digitakt II modules.",
+ "device": "digitakt-mk2",
+ "os": "1.17",
+ "sources": [
+  "seq-blocks.c",
+  "project-mirror.c",
+  "project-hooks.s"
+ ],
+ "sites": [
+  {
+   "addr": "0x400e6094",
+   "len": 6,
+   "stock_sha256": "9123093562f982f533c055b957ef510dd2438a23b5bd8ed1470024b218b90344",
+   "op": "jsr",
+   "target": "core_project_created"
+  },
+  {
+   "addr": "0x400e5cdc",
+   "len": 8,
+   "stock_sha256": "158cbc07be1fb94bf34e6c89b9d4bf14a6a59131c5ea3d4eb5ba3d8163bfcfe1",
+   "op": "jmp",
+   "target": "core_pattern_init_entry"
+  },
+  {
+   "addr": "0x400dc460",
+   "len": 6,
+   "stock_sha256": "19ab256a65576ca6a691d201e96117df5092f89375539e2718d5bdc3131ddf56",
+   "op": "jmp",
+   "target": "core_pattern_loader_pre_entry"
+  },
+  {
+   "addr": "0x400dc7b0",
+   "len": 6,
+   "stock_sha256": "e73fc5ef2315d81aab4a1fe0de7a00e33b1631a57e0c10a24ae9fb71bc5a89ef",
+   "op": "jmp",
+   "target": "core_pattern_loader_post_entry"
+  }
+ ],
+ "contribute": [
+  {
+   "to": "core_projdata",
+   "order": 10,
+   "data": "00000000",
+   "relocs": [
+    [
+     0,
+     "abs32",
+     "sym:core_blocks_projdata",
+     0
+    ]
+   ]
+  }
+ ],
+ "subscribe": [
+  {
+   "event": "ev_tick",
+   "fn": "core_blocks_tick",
+   "order": 1
+  }
+ ],
+ "resources": {
+  "core": "1.2",
+  "names": [
+   "projdata:BDIR"
+  ]
+ },
+ "requires": [
+  "core"
+ ]
+}

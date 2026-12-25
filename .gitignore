@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/build/
+/tools/elekloader/
+/tools/core/*.elemod
+/tools/base/*.elemod
